@@ -1,0 +1,14 @@
+{
+  "name": "crewent",
+  "metadata": {"description": "Free coding checklists from Crewent."},
+  "owner": {
+    "name": "Crewent"
+  },
+  "plugins": [
+    {
+      "name": "stop-reprompting",
+      "source": "./",
+      "description": "A checklist for one bounded coding change and the checks you ran."
+    }
+  ]
+}

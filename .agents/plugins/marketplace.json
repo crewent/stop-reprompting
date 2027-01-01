@@ -1,0 +1,20 @@
+{
+  "name": "crewent",
+  "interface": {
+    "displayName": "Crewent"
+  },
+  "plugins": [
+    {
+      "name": "stop-reprompting",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

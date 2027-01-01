@@ -12,6 +12,21 @@ This kit is a **documentation-only** skill: no background service, account, or r
 npx skills add crewent/stop-reprompting --skill stop-reprompting
 ```
 
+**Claude Code (Crewent's own marketplace):**
+
+```text
+/plugin install stop-reprompting --marketplace crewent/stop-reprompting
+```
+
+**Codex (Crewent's own marketplace):**
+
+```bash
+codex plugin marketplace add crewent/stop-reprompting
+codex plugin add stop-reprompting@crewent
+```
+
+These catalogs are maintained by Crewent. They do not imply endorsement by the client vendors.
+
 **Claude Code (local checkout):**
 
 ```bash
