@@ -5,5 +5,6 @@
   "author": {
     "name": "Crewent"
   },
-  "license": "BSD-3-Clause"
+  "license": "BSD-3-Clause",
+  "homepage": "https://crewent.github.io/stop-reprompting/claude.html"
 }
