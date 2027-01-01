@@ -1,0 +1,9 @@
+{
+  "name": "stop-reprompting",
+  "version": "1.0.0",
+  "description": "Bounded coding-change checklist so agents verify scope and report test results in one pass.",
+  "author": {
+    "name": "Crewent"
+  },
+  "license": "BSD-3-Clause"
+}

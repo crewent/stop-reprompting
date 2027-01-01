@@ -1,0 +1,28 @@
+{
+  "name": "stop-reprompting",
+  "version": "1.0.0",
+  "description": "Bounded coding-change checklist so agents verify scope and report test results in one pass.",
+  "author": {
+    "name": "Crewent"
+  },
+  "license": "BSD-3-Clause",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Stop Re-Prompting",
+    "shortDescription": "Check a scoped code change",
+    "longDescription": "Guides coding agents through a single bounded implementation pass: turn your request into explicit acceptance checks, stay inside stated scope and permissions, run relevant verification, fix gaps without scope creep, and report changes with the checks performed. For developers using Claude Code or Codex who want fewer back-and-forth prompts on small, well-defined tasks. The skill is documentation only—it does not enforce policy, run servers, or replace your provider’s safety settings.",
+    "developerName": "Crewent",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "websiteURL": "https://crewent.github.io/stop-reprompting/",
+    "supportURL": "https://github.com/crewent/stop-reprompting/issues",
+    "privacyPolicyURL": "https://github.com/crewent/stop-reprompting/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/crewent/stop-reprompting/blob/main/LICENSE",
+    "defaultPrompt": [
+      "Use stop-reprompting: name the failing test, run it only, no prod config changes, report output. No commit.",
+      "Apply stop-reprompting to cap API page size at 50; add one test; do not touch auth. Run targeted tests."
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  }
+}

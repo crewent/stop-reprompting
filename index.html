@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which step should come first before editing production config?</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    body { margin: 0; }
+    .wrap { max-width: 42rem; margin: 0 auto; padding: 1.5rem; }
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .wordmark {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #0f766e;
+    }
+    .stage-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #475569;
+    }
+    h1 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1rem 0;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.06);
+    }
+    .choices { display: grid; gap: 0.75rem; margin-top: 1rem; }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      padding: 0.75rem 1rem;
+      background: #f1f5f9;
+      text-align: left;
+      min-height: 2.75rem;
+      touch-action: manipulation;
+    }
+    button:hover { background: #e2e8f0; }
+    button:focus-visible,
+    a.cta:focus-visible,
+    a.install-link:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+    button:active { transform: scale(0.98); }
+    button.primary {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+    }
+    button.primary:hover { background: #0d9488; }
+    .feedback { margin-top: 1rem; min-height: 3rem; }
+    .ok { color: #047857; }
+    .warn { color: #b45309; }
+    .success-panel { display: none; }
+    .success-panel.visible { display: block; }
+    textarea {
+      width: 100%;
+      min-height: 5rem;
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem;
+      box-sizing: border-box;
+    }
+    .share-manual { display: none; margin-top: 0.75rem; }
+    .share-manual.visible { display: block; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    a.cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.6rem 1rem;
+      background: #1d4ed8;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      touch-action: manipulation;
+    }
+    a.cta:hover { background: #1e40af; }
+    a.cta:active { transform: scale(0.98); }
+    .fine { font-size: 0.85rem; color: #475569; }
+    .install-card code,
+    .install-card pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+    }
+    .install-card pre {
+      margin: 0.5rem 0 0;
+      padding: 0.75rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    a.install-link {
+      color: #0f766e;
+      font-weight: 600;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <p class="wordmark">Crewent</p>
+      <span class="stage-label">Public demo</span>
+    </header>
+    <h1>Which step should come first before editing production config?</h1>
+    <p class="fine">Public local example · No login</p>
+
+    <div class="card" id="scenario">
+      <p class="stage-label">Step 1 · Quiz</p>
+      <p>Your coding agent opened a production feature-flag file before naming the failing checkout unit test.</p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <p class="fine">Retry as often as you like. Nothing leaves this page unless you copy or click a link.</p>
+    </div>
+
+    <div class="card success-panel" id="success">
+      <p class="stage-label">Step 2 · Prompt</p>
+      <h2>Why that helps</h2>
+      <p id="successWhy"></p>
+      <p>Reuse this request with your coding agent:</p>
+      <textarea id="promptText" readonly></textarea>
+      <div class="actions">
+        <button type="button" class="primary" id="copyPrompt">Copy prompt</button>
+        <span id="copyManualHint" class="share-manual fine" role="note">Select the prompt above and press Ctrl+C (or Cmd+C on Mac) to copy it manually.</span>
+        <button type="button" id="retryQuiz">Try again</button>
+        <button type="button" id="shareChallenge">Share challenge</button>
+        <a class="cta" id="registerLink" href="https://crewent.app/request-access">Try Crewent free</a>
+      </div>
+      <p id="copyStatus" class="fine" aria-live="polite"></p>
+      <p id="shareStatus" class="fine" aria-live="polite"></p>
+      <div class="share-manual" id="shareManual">
+        <p class="fine">Clipboard unavailable — select and copy this link:</p>
+        <p id="shareManualUrl"></p>
+      </div>
+    </div>
+
+    <div class="card install-card" id="install">
+      <p class="stage-label">Install skill</p>
+      <p>Repository:</p>
+      <p><a class="install-link" href="https://github.com/crewent/stop-reprompting">https://github.com/crewent/stop-reprompting</a></p>
+      <p class="fine">Example install command:</p>
+      <pre><code>npx skills add crewent/stop-reprompting --skill stop-reprompting</code></pre>
+    </div>
+
+    <p class="fine">Educational demo limits: hardcoded content, no analytics, no automatic outbound requests.</p>
+  </div>
+  <script>
+    const PROMPT = "Fix the checkout rounding bug in our local repo. First name the failing unit test and run only that test. Do not change production config until we see the red test output.";
+    const SHARE = "https://crewent.github.io/stop-reprompting/";
+    const SUCCESS_WHY = "You learn the real defect cheaply on a laptop instead of guessing in production.";
+
+    const choicesEl = document.getElementById('choices');
+    const feedbackEl = document.getElementById('feedback');
+    const successEl = document.getElementById('success');
+    const COPY_LABEL = 'Copy prompt';
+    const copyPromptBtn = document.getElementById('copyPrompt');
+    const copyStatusEl = document.getElementById('copyStatus');
+    const copyManualHintEl = document.getElementById('copyManualHint');
+
+    function clearCopyFallback() {
+      copyManualHintEl.classList.remove('visible');
+      copyStatusEl.textContent = '';
+    }
+
+    function clearShareFallback() {
+      const statusEl = document.getElementById('shareStatus');
+      statusEl.textContent = '';
+      statusEl.className = 'fine';
+      document.getElementById('shareManual').classList.remove('visible');
+      document.getElementById('shareManualUrl').textContent = '';
+    }
+
+    function resetSuccessAux() {
+      document.getElementById('promptText').value = '';
+      document.getElementById('successWhy').textContent = '';
+      copyPromptBtn.textContent = COPY_LABEL;
+      clearCopyFallback();
+      clearShareFallback();
+    }
+
+    function renderChoices(options) {
+      choicesEl.innerHTML = '';
+      options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt.label;
+        btn.addEventListener('click', () => choose(opt));
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function choose(opt) {
+      feedbackEl.className = 'feedback ' + (opt.correct ? 'ok' : 'warn');
+      feedbackEl.textContent = opt.result;
+      if (opt.correct) {
+        resetSuccessAux();
+        document.getElementById('promptText').value = PROMPT;
+        document.getElementById('successWhy').textContent = SUCCESS_WHY;
+        successEl.classList.add('visible');
+      } else {
+        successEl.classList.remove('visible');
+        resetSuccessAux();
+      }
+    }
+
+    function resetQuiz() {
+      feedbackEl.className = 'feedback';
+      feedbackEl.textContent = '';
+      successEl.classList.remove('visible');
+      resetSuccessAux();
+      const firstChoice = choicesEl.querySelector('button');
+      if (firstChoice) firstChoice.focus();
+    }
+
+    function setupDemo() {
+      const flow = [{"label": "Run the named unit test locally and paste the failure", "correct": true, "result": "You learn the real defect cheaply on a laptop instead of guessing in production."}, {"label": "Patch production toggles now; verify in prod tonight", "correct": false, "result": "You risk editing the wrong layer when the bug still lives in application code."}];
+      renderChoices(flow);
+    }
+
+    document.getElementById('retryQuiz').addEventListener('click', resetQuiz);
+
+    copyPromptBtn.addEventListener('click', async () => {
+      const area = document.getElementById('promptText');
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          throw new Error('clipboard unavailable');
+        }
+        await navigator.clipboard.writeText(PROMPT);
+        copyPromptBtn.textContent = 'Copied';
+        clearCopyFallback();
+        copyStatusEl.textContent = 'Prompt copied to clipboard.';
+      } catch (_e) {
+        copyPromptBtn.textContent = COPY_LABEL;
+        area.focus();
+        area.select();
+        copyManualHintEl.classList.add('visible');
+        copyStatusEl.textContent =
+          'Clipboard was denied or unavailable. The prompt is selected—copy it manually with Ctrl+C or Cmd+C.';
+      }
+    });
+
+    document.getElementById('shareChallenge').addEventListener('click', async () => {
+      const statusEl = document.getElementById('shareStatus');
+      const manualEl = document.getElementById('shareManual');
+      statusEl.textContent = '';
+      statusEl.className = 'fine';
+      manualEl.classList.remove('visible');
+      document.getElementById('shareManualUrl').textContent = '';
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          throw new Error('clipboard unavailable');
+        }
+        await navigator.clipboard.writeText(SHARE);
+        statusEl.textContent = 'Challenge link copied.';
+        statusEl.classList.add('ok');
+      } catch (_e) {
+        document.getElementById('shareManualUrl').textContent = SHARE;
+        manualEl.classList.add('visible');
+      }
+    });
+
+    setupDemo();
+  </script>
+</body>
+</html>
